@@ -13,7 +13,7 @@ test("slow JavaScript preserves hydration, menu and language bars", async ({ pag
   await expect(page.getByRole("dialog", { name: "Mobile menu", exact: true })).toBeVisible();
   await page.locator('#drawer a[href="#credentials"]').click();
   await expect(page.locator("#credentials")).toBeFocused();
-  await expect(page.locator('[data-bar="100"]')).toHaveCSS("width", /[1-9]\d*(\.\d+)?px/);
+  await expect(page.locator('[data-bar="90"]')).toHaveCSS("width", /[1-9]\d*(\.\d+)?px/);
   await expect(page.locator('[data-bar="40"]')).toHaveCSS("width", /[1-9]\d*(\.\d+)?px/);
   expect(errors).toEqual([]);
 });
@@ -132,7 +132,7 @@ test("experience, resume and metadata remain valid", async ({ page, request }) =
 test("print exposes all jobs with readable text", async ({ page }) => {
   await page.goto("/");
   await page.emulateMedia({ media: "print" });
-  await expect(page.getByRole("tabpanel")).toHaveCount(3);
+  await expect(page.getByRole("tabpanel")).toHaveCount(4);
   await expect(page.locator("h1")).toHaveCSS("color", "rgb(17, 17, 17)");
   await expect(page.locator(".lede")).toHaveCSS("color", "rgb(17, 17, 17)");
 });
@@ -142,8 +142,8 @@ test("the no-JavaScript fallback remains readable", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4173/");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.getByRole("tabpanel")).toHaveCount(3);
-  expect(await page.locator('[data-bar="100"]').evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(
+  await expect(page.getByRole("tabpanel")).toHaveCount(4);
+  expect(await page.locator('[data-bar="90"]').evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(
     await page.locator('[data-bar="40"]').evaluate((el) => el.getBoundingClientRect().width)
   );
   await context.close();
