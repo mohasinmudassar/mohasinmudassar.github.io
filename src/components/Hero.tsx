@@ -34,7 +34,7 @@ export default function Hero() {
             <p className="hero-meta reveal" suppressHydrationWarning>
               <span>📍 {site.location}</span>
               <span>AWS Certified Solutions Architect – Associate</span>
-              <span>English Native · German A2</span>
+              <span>English C1 · German B1 (in progress)</span>
             </p>
           </div>
 

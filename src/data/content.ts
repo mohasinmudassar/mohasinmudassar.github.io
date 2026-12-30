@@ -1,7 +1,7 @@
 export const site = {
   name: "Mohasin Mudassar",
   shortName: "Mohasin",
-  role: "Platform & SRE Engineer",
+  role: "Cloud & DevOps Engineer",
   location: "Bamberg, Germany",
   email: "mohasin.mudassar.official@gmail.com",
   phone: "+49 155 60494924",
@@ -11,7 +11,7 @@ export const site = {
   resume: "/Mohasin-Mudassar-Resume.pdf",
   url: "https://mohasinmudassar.github.io",
   description:
-    "Platform and Site Reliability Engineer in Germany building observable AWS and Azure platforms with Terraform, Kubernetes, GitOps, and pragmatic automation.",
+    "Cloud and DevOps Engineer in Germany building observable AWS and Azure platforms with Terraform, Kubernetes, GitOps, and pragmatic automation.",
   tagline:
     "I build reliable cloud platforms, instrument them so teams can see what is happening, and automate the path from infrastructure change to production.",
 };
@@ -27,7 +27,7 @@ export const typewriter = [
 export const stats = [
   { value: "3+", label: "years in cloud & DevOps" },
   { value: "10+", label: "environments standardised" },
-  { value: "35%", label: "shorter release cycles" },
+  { value: "30–35%", label: "shorter release cycles" },
   { value: "25–30%", label: "AWS cost reduction" },
 ];
 
@@ -63,16 +63,30 @@ export type Job = {
 
 export const jobs: Job[] = [
   {
+    id: "uni-bamberg",
+    company: "University of Bamberg",
+    role: "Teaching Assistant, DevOps for AI (Part-time)",
+    period: "Oct 2026 — Present",
+    location: "Bamberg, Germany",
+    stack: ["Containers", "Kubernetes", "CI/CD", "ML deployment"],
+    bullets: [
+      "Run weekly exercise sessions for 40+ bachelor's students on containers, Kubernetes, CI/CD and deploying ML models.",
+      "Help students debug broken setups and work with the professors on the course material.",
+    ],
+  },
+  {
     id: "innovixia",
     company: "Innovixia",
-    role: "Cloud & DevOps Engineer",
+    role: "Cloud & DevOps Engineer (Part-time)",
     period: "Sep 2024 — Jun 2026",
     location: "Remote, Germany",
     stack: ["AWS", "Azure", "Terraform", "Kubernetes", "Argo CD", "Datadog", "Keycloak"],
     bullets: [
-      "Standardised AWS and Azure infrastructure with reusable Terraform modules for EC2, VPC, EKS and AKS across 10+ environments, cutting environment setup from hours to minutes.",
+      "Standardised AWS and Azure infrastructure with reusable Terraform modules for EC2, VPC, EKS and AKS across 10+ environments, cutting environment setup from several hours to under an hour.",
       "Reduced a client's monthly AWS spend by approximately 25–30% through utilisation-based rightsizing, scheduled non-production shutdowns, and controlled cleanup of idle resources.",
-      "Automated rolling and blue-green Kubernetes deployments using GitHub Actions, Jenkins, Argo CD, and GitOps, reducing release-cycle time by 35% across 8+ environments.",
+      "Automated rolling and blue-green Kubernetes deployments using GitHub Actions, Jenkins, Argo CD, and GitOps, reducing release-cycle time by 30–35% across 8+ environments.",
+      "Co-built an AI coding workflow with Jira, Lambda, Bedrock and GitLab. The agent can only open draft merge requests, and engineers review and merge.",
+      "Helped stop GPU out-of-memory failures in LLM inference by limiting how many jobs run at once.",
       "Collaborated with 5+ customers to gather requirements and design scalable AWS and Azure cloud architectures for production platforms.",
       "Improved incident response by implementing observability with Datadog and Grafana, reducing detection time by 40% and MTTR by 25% through custom alerting and monitoring dashboards.",
       "Implemented least-privilege IAM controls and integrated Keycloak-based SSO across 6+ applications, strengthening platform security and access governance.",
@@ -127,7 +141,7 @@ export const projects: Project[] = [
     problem:
       "I took AWS's open-source retail-store sample app a realistic multi-service workload as the payload and built the platform around it: the kind of environment that normally takes hours of manual console work to stand up, with no way to tell from Git what was actually running in the cluster.",
     bullets: [
-      "My contribution was the infrastructure layer, not the sample app's services: the EKS cluster, networking and IAM are entirely mine, provisioned in Terraform and dropping environment setup from hours to under 30 minutes.",
+      "My contribution was the infrastructure layer, not the sample app's services: the EKS cluster, networking and IAM are entirely mine, all provisioned in Terraform.",
       "Moved deployments to a GitOps model with Argo CD, so the Git repo is the source of truth and a rollback is a git revert, not a manual kubectl fix under pressure.",
       "Configured Ingress NGINX and an AWS load balancer in front of the app's services, with health checks wired up so a failed pod doesn't take traffic down with it.",
     ],
@@ -214,7 +228,7 @@ export const education = [
   {
     degree: "M.Sc. International Software Systems Science",
     school: "Otto-Friedrich-Universität Bamberg",
-    period: "Apr 2024 — Mar 2027",
+    period: "Apr 2024 — Apr 2027 (expected)",
     location: "Bamberg, Germany",
     note: "Currently writing my thesis.",
   },
@@ -227,8 +241,8 @@ export const education = [
 ];
 
 export const languages = [
-  { name: "English", level: "Native", pct: 100 },
-  { name: "German", level: "A2 — Conversational", pct: 40 },
+  { name: "English", level: "C1", pct: 90 },
+  { name: "German", level: "B1 (in progress)", pct: 40 },
 ];
 
 export const nav = [
